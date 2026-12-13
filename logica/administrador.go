@@ -13,7 +13,7 @@ func (a *Administrador) Orquestador() {
 	flag := true
 
 	for flag {
-		fmt.Println("\tMenú")
+		fmt.Println("\n\tMenú")
 		fmt.Println("\n1. Crear Bodega.")
 		fmt.Println("2. Ingresar a Bodega.")
 		fmt.Println("3. Salir del programa.")
@@ -46,6 +46,10 @@ func (a *Administrador) crearBodega() {
 	newBodega.SetIdBodega(a.idBodega())
 
 	a.listaBodegas = append(a.listaBodegas, newBodega)
+
+	fmt.Printf("\n¡La Bodega '%s' ha sido creada exitosamente!", NombreBodega)
+	fmt.Scanln()
+	clearConsole()
 }
 
 func (a *Administrador) consultarBodega() {
